@@ -1,0 +1,16 @@
+<!--
+  pBielli author tag for .NET projects (shown in the file properties of every .exe/.dll).
+  Usage, in Directory.Build.props:   <Import Project="path\to\author.props" />
+  Keep in step with author.json (same name, year, links).
+-->
+<Project>
+  <PropertyGroup>
+    <Company>pBielli</Company>
+    <Authors>pBielli</Authors>
+    <Copyright>© 2026 pBielli · pbielli.com · github.com/pBielli</Copyright>
+    <PackageProjectUrl>https://pbielli.com</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/pBielli</RepositoryUrl>
+    <PBielliAuthorUrl>https://pbielli.com</PBielliAuthorUrl>
+    <PBielliAuthorGithub>https://github.com/pBielli</PBielliAuthorGithub>
+  </PropertyGroup>
+</Project>

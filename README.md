@@ -30,7 +30,14 @@ Hive-amber hairline. Colours: amber `#F5B301`, deep amber `#C98A00`, ink `#0B122
 |---|---|
 | `author/author.json` | name, URL (pbielli.com), GitHub, copyright, logo URLs — read by apps for "by pBielli" links |
 | `author/pbielli-{32,64,128,256}.png` | logo bitmaps (Hive style, light) |
-| `author/inno/author.iss` + `pbielli-small-{55,110}.bmp` | Inno Setup include: publisher, URLs, copyright and the small corner logo |
+| `author/inno/author.iss` + `pbielli-small-{55,110}.bmp` | Inno Setup include: publisher, URLs, contact, copyright and the small corner logo |
+| `author/author.props` | MSBuild import for .NET apps: Company, Authors, Copyright in every .exe/.dll |
+| `author/tauri.md` | the `tauri.conf.json` values (publisher, copyright) for Tauri apps |
+| `author/inno/avatar.ps1` | round GitHub avatar for installer pictures |
+
+Where it shows up on Windows: **Installed apps** (publisher, links, "by pBielli" comment), **Properties → Details** of every
+file (copyright line `© 2026 pBielli · pbielli.com · github.com/pBielli`), the installer's own pages and file properties.
+In the apps, `@firstchild/gui` carries the same data (`AUTHOR`, `<AuthorByline/>`, `<AuthorCard/>`, synced from `author.json`).
 
 The app keeps its own logo as the main picture; the author logo stays small in the corner.
 

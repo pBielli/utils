@@ -1,12 +1,21 @@
 {
   "name": "pBielli",
   "fullName": "Patrizio Bielli",
+  "year": 2026,
   "url": "https://pbielli.com",
   "github": "https://github.com/pBielli",
-  "copyright": "© pBielli",
+  "githubUser": "pBielli",
+  "avatar": "https://github.com/pBielli.png",
+  "copyright": "© 2026 pBielli",
+  "copyrightLine": "© 2026 pBielli · pbielli.com · github.com/pBielli",
+  "byline": {
+    "en": "by pBielli",
+    "it": "di pBielli"
+  },
   "logo": {
     "svg": "https://raw.githubusercontent.com/pBielli/utils/main/imgs/logos/pBielli_hive_light.svg",
     "svgDark": "https://raw.githubusercontent.com/pBielli/utils/main/imgs/logos/pBielli_hive_dark.svg",
-    "png": "https://raw.githubusercontent.com/pBielli/utils/main/author/pbielli-128.png"
+    "png": "https://raw.githubusercontent.com/pBielli/utils/main/author/pbielli-128.png",
+    "png64": "https://raw.githubusercontent.com/pBielli/utils/main/author/pbielli-64.png"
   }
 }
