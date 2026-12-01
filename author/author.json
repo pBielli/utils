@@ -13,8 +13,8 @@
     "it": "di pBielli"
   },
   "logo": {
-    "svg": "https://raw.githubusercontent.com/pBielli/utils/main/imgs/logos/pBielli_hive_light.svg",
-    "svgDark": "https://raw.githubusercontent.com/pBielli/utils/main/imgs/logos/pBielli_hive_dark.svg",
+    "svg": "https://raw.githubusercontent.com/pBielli/utils/main/imgs/logos/pBielli.svg",
+    "svgDark": "https://raw.githubusercontent.com/pBielli/utils/main/imgs/logos/pBielli_dark.svg",
     "png": "https://raw.githubusercontent.com/pBielli/utils/main/author/pbielli-128.png",
     "png64": "https://raw.githubusercontent.com/pBielli/utils/main/author/pbielli-64.png"
   }
