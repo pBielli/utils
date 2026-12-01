@@ -1,6 +1,6 @@
 # utils
 
-Shared assets and tools of pBielli: logo, loading animation, author tag for apps and installers, and `pbuild`.
+Shared assets and tools of pBielli: logo, animations, author tag for apps and installers, and `pbuild`.
 
 Raw URL of any file:
 
@@ -13,9 +13,11 @@ https://raw.githubusercontent.com/pBielli/utils/main/<path>
 ```
 imgs/
   logos/   pBielli logo (SVG + PNG, light and dark)
-  anim/    loading animation
+  anim/    animated GIFs (pBielli and Hive)
 author/    author identity for apps and installers (JSON, MSBuild, Inno Setup, Tauri)
 pbuild/    one-command Windows builds from a build.json
+tools/
+  anim/    the script that draws the GIFs
 ```
 
 ## Logo
@@ -28,12 +30,27 @@ pbuild/    one-command Windows builds from a build.json
 Ring, mirrored **P**, vertical **BIELLI**. The SVGs are outlined shapes (no font needed) and the PNGs are 1024×1024
 renders of them. Use the light one on light backgrounds, the dark one on dark backgrounds.
 
-## Animation
+## Animations
 
-| loading |
-|:---:|
-| <img height="120" src="https://raw.githubusercontent.com/pBielli/utils/main/imgs/anim/pBielli_loading.gif"/> |
-| `imgs/anim/pBielli_loading.gif` (600×600) |
+Transparent looping GIFs, 400×400 at 25 fps (except the original, 600×600).
+
+**pBielli**
+
+| water | slosh | drops | loading (original) |
+|:---:|:---:|:---:|:---:|
+| <img height="120" src="https://raw.githubusercontent.com/pBielli/utils/main/imgs/anim/pBielli_water.gif"/> | <img height="120" src="https://raw.githubusercontent.com/pBielli/utils/main/imgs/anim/pBielli_slosh.gif"/> | <img height="120" src="https://raw.githubusercontent.com/pBielli/utils/main/imgs/anim/pBielli_drops.gif"/> | <img height="120" src="https://raw.githubusercontent.com/pBielli/utils/main/imgs/anim/pBielli_loading.gif"/> |
+| `pBielli_water.gif` — fills with waves and bubbles, then drains | `pBielli_slosh.gif` — half full, rocking (endless loader) | `pBielli_drops.gif` — drops fall in and fill it, then it drains | `pBielli_loading.gif` |
+
+**Hive**
+
+| honey pour | Hive mark | comb |
+|:---:|:---:|:---:|
+| <img height="120" src="https://raw.githubusercontent.com/pBielli/utils/main/imgs/anim/pBielli_honey.gif"/> | <img height="120" src="https://raw.githubusercontent.com/pBielli/utils/main/imgs/anim/hive_honey.gif"/> | <img height="120" src="https://raw.githubusercontent.com/pBielli/utils/main/imgs/anim/hive_comb.gif"/> |
+| `pBielli_honey.gif` — a stream of honey fills the logo ("by pBielli" in Hive apps) | `hive_honey.gif` — honey drips into the Hive mark | `hive_comb.gif` — seven comb cells fill one by one, then empty |
+
+All of them except the original are drawn frame by frame by `tools/anim/make.py` (Python 3 + numpy + Pillow,
+`rsvg-convert` for the logo): `python tools/anim/make.py` redraws all, `python tools/anim/make.py honey` only one
+(`water`, `slosh`, `drops`, `honey`, `hive_mark`, `hive_comb`). Colours, speed and size are at the top of the script.
 
 ## Author tag
 
