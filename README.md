@@ -16,6 +16,8 @@ imgs/
   anim/    loading animation
 author/    author identity for apps and installers (JSON, MSBuild, Inno Setup, Tauri)
 pbuild/    one-command Windows builds from a build.json
+install/   one-line bootstraps of the server installs (hive, beekeeper): token, official release, checksum
+.github/   PR checks (shellcheck, LF, secret scan, bootstrap tests)
 ```
 
 ## Logo
@@ -58,3 +60,15 @@ When the year or links change, update `author.json`, `author.props`, `inno/autho
 
 `pbuild owner/repo` builds any app from its `build.json` on Windows (tools via winget, steps, artifacts).
 See [`pbuild/README.md`](pbuild/README.md).
+
+## install
+
+One-line server installs (`install/<app>.sh`) for the private apps: no secrets here, the bootstrap fetches the
+app's official release with the operator's token and checks its `SHA256SUMS`. See [`install/README.md`](install/README.md).
+
+## Rules for this repo
+
+It is **public**: nothing sensitive (tokens, keys, hosts, IPs, users, internal names beyond app names).
+`install/tests/check.sh` scans for that on every pull request, with shellcheck and the LF check for `.sh`.
+Pin a known version through a tag: `https://raw.githubusercontent.com/pBielli/utils/<tag>/<path>`.
+The local checkout is nested (`utils/utils`) like the other product folders; it is left as it is.

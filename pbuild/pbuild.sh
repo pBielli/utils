@@ -110,6 +110,7 @@ while [ "$i" -lt "$n" ]; do
   case $pat in /*|*..*) die 2 "artifact pattern '$pat' leaves the repo folder" ;; esac
   hit=$(cd "$repo_dir" && best=; for f in $pat; do
           [ -f "$f" ] || continue
+          # shellcheck disable=SC3013 # -nt works in dash, busybox and bash
           if [ -z "$best" ] || [ "$f" -nt "$best" ]; then best=$f; fi
         done; printf '%s' "$best")
   [ -n "$hit" ] || die 1 "artifact '$pat' was not produced"
