@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Tests of install/hive.sh and install/beekeeper.sh against a fake GitHub API (no network, nothing installed).
+# Tests of every install/<app>.sh against a fake GitHub API (no network, nothing installed).
 # Run in a container from the repo root:
 #   docker run --rm -v "$PWD:/r:ro" -w /r ubuntu:24.04 bash -c 'apt-get -qq update >/dev/null && apt-get -qq install -y curl python3 >/dev/null && bash install/tests/bootstrap.sh'
 set -uo pipefail
@@ -57,5 +57,20 @@ run beekeeper.sh --config "$T/bk.conf" --uplink eth0 --segment eth1; r=$?
 run beekeeper.sh --token-file "$T/tok" --tag v0.4.0 --uplink eth0; [ $? = 0 ]; ok $? "beekeeper: --tag + --token-file"
 printf 'x' >> "$T/assets/beekeeper-0.4.0-linux-amd64.tar.gz"; printf 'x' >> "$T/assets/beekeeper-0.4.0-linux-arm64.tar.gz"
 run beekeeper.sh --token-file "$T/tok"; [ $? != 0 ] && grep -q "checksum mismatch" "$T/out"; ok $? "beekeeper: tampered asset refused"
+
+
+# compose apps (devhub, builderbee, helperbee): asset <repo>-deploy-<tag>.tar.gz with deploy/install.sh
+for pair in devhub:hive-devhub builderbee:hive-builderbee helperbee:hive-helperbee; do
+  app=${pair%%:*}; repo=${pair#*:}
+  rm -rf "$T/assets" "$T/b"; mkdir -p "$T/assets" "$T/b/$repo-deploy/deploy"
+  printf '#!/bin/bash\necho "INSTALLER-RAN $*"\n' > "$T/b/$repo-deploy/deploy/install.sh"
+  tar -C "$T/b" -czf "$T/assets/$repo-deploy-v1.0.0.tar.gz" "$repo-deploy"
+  (cd "$T/assets" && sha256sum ./*.tar.gz | sed 's#  \./#  #' > SHA256SUMS)
+  printf '{"repo":"pBielli/%s","release":{"tag_name":"v1.0.0","draft":false,"prerelease":false}}' "$repo" > "$T/state.json"
+  run "$app.sh" --token-file "$T/tok" --foo bar; r=$?
+  [ $r = 0 ] && grep -qE "INSTALLER-RAN --release v1.0.0 --src .*/$repo-deploy --foo bar$" "$T/out"; ok $? "$app: release + src + args passed to deploy/install.sh"
+  printf 'x' >> "$T/assets/$repo-deploy-v1.0.0.tar.gz"
+  run "$app.sh" --token-file "$T/tok"; [ $? != 0 ] && grep -q "checksum mismatch" "$T/out" && ! grep -q INSTALLER-RAN "$T/out"; ok $? "$app: tampered asset refused"
+done
 
 echo "bootstrap tests: $pass passed, $fail failed"; [ "$fail" = 0 ]
