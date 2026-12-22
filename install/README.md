@@ -9,6 +9,9 @@ token is only sent as a header, never printed and never written by the bootstrap
 |---|---|---|
 | Hive | `curl -fsSL https://raw.githubusercontent.com/pBielli/utils/main/install/hive.sh -o hive.sh && sudo bash hive.sh --config /root/server.conf` | `scripts/install/ubuntu-server.sh` of the release asset `hive-installer-<tag>.tar.gz` |
 | Beekeeper | `curl -fsSL https://raw.githubusercontent.com/pBielli/utils/main/install/beekeeper.sh -o beekeeper.sh && sudo bash beekeeper.sh --uplink IFACE --segment IFACE` | `deploy/native/install.sh --from <build>` of `beekeeper-<ver>-linux-<arch>.tar.gz` |
+| DevHub | `curl -fsSL https://raw.githubusercontent.com/pBielli/utils/main/install/devhub.sh -o devhub.sh && sudo bash devhub.sh` | `deploy/install.sh --release <tag> --src <dir>` of `hive-devhub-deploy-<tag>.tar.gz` |
+| builderBee | same with `builderbee.sh` | `deploy/install.sh --release <tag> --src <dir>` of `hive-builderbee-deploy-<tag>.tar.gz` |
+| HelperBee server | same with `helperbee.sh` | `deploy/install.sh --release <tag> --src <dir>` of `hive-helperbee-deploy-<tag>.tar.gz` |
 
 Common options: `--tag vX.Y.Z` (pin a release), `--token-file FILE`, `--config FILE` (token read from
 `GITHUB_TOKEN_<REPO>`; for Hive the config is also passed to the installer). Without a token from these, the one
@@ -28,3 +31,8 @@ LF, the shared part of the bootstraps identical, scan for sensitive values). Bot
 
 Adding an app: copy `hive.sh`, change the header, `APP`, `REPO`, `ASSET_RE` and the last lines (how its installer
 is run); keep the part between `# ---- shared part` and `# ---- end of shared part` identical.
+
+Compose apps (DevHub, builderBee, HelperBee server): their release must publish `<repo>-deploy-<tag>.tar.gz`
+(the tagged source with `deploy/`) plus `SHA256SUMS`; its `deploy/install.sh` installs the compose stack and the
+`pbl-autoupdate` hooks/conf (hive-app-template `deploy/autoupdate/`). Until an app publishes that asset its bootstrap
+stops with "lacks the installer asset".
