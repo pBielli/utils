@@ -1,0 +1,21 @@
+{
+  "name": "utils",
+  "tools": [
+    { "name": "bash", "command": "bash" },
+    { "name": "ShellCheck", "check": "shellcheck --version", "match": "version: 0[.](9|[1-9][0-9])" },
+    { "name": "python3", "command": "python3" },
+    { "name": "curl", "command": "curl" },
+    { "name": "jq 1.x", "check": "jq --version", "match": "^jq-1[.]" },
+    { "name": "git", "command": "git" },
+    { "name": "sha256sum", "command": "sha256sum" },
+    { "name": "tar", "command": "tar" }
+  ],
+  "steps": [
+    { "name": "static checks (install/tests/check.sh)", "run": "bash install/tests/check.sh" },
+    { "name": "bootstrap tests (install/tests/bootstrap.sh)", "run": "bash install/tests/bootstrap.sh" },
+    { "name": "pbuild tests (pbuild/tests/run.sh)", "run": "sh pbuild/tests/run.sh" },
+    { "name": "package", "run": "set -e; rm -rf out && mkdir -p out/utils-install; cp install/*.sh out/utils-install/; cp pbuild/pbuild.sh out/; tar -czf out/utils-install.tar.gz -C out utils-install; rm -rf out/utils-install; (cd out && sha256sum utils-install.tar.gz pbuild.sh > SHA256SUMS); git rev-parse --short=12 HEAD > out/BUILD-INFO.txt" }
+  ],
+  "builderbee": { "profiles": [ { "id": "linux-x64", "requires": ["linux", "x64", "python", "shellcheck"] } ] },
+  "artifacts": [ "out/utils-install.tar.gz", "out/pbuild.sh", "out/SHA256SUMS", "out/BUILD-INFO.txt" ]
+}
