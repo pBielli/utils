@@ -12,7 +12,7 @@ where the answer depends on how the software is distributed and should be confir
 
 - The operator's own software is **proprietary, all rights reserved**: `LICENSE` = "Copyright (c) 2026 pBielli (Pat
   Bielli). All rights reserved."; every `package.json` has `"license": "UNLICENSED"` (and `"private": true`); every
-  Cargo crate has `publish = false`; `@firstchild/gui` the same.
+  Cargo crate has `publish = false`; the hive-gui UI kit the same.
 - Exception: **`pBielli/hive-helperbee-rustdesk`** (the RustDesk fork) is AGPL-3.0 and stays AGPL-3.0 and public: it is a
   derivative of RustDesk and cannot be made proprietary. The same applies to the branding files compiled INTO that
   client (`hive-helperbee/branding/rustdesk/`, see 4.3).
@@ -76,7 +76,7 @@ Accepted per package in `hive/.licence-exceptions` (approved by the operator's I
 be re-checked (the exception is pinned to the version).
 
 ### 4.2 Fonts (OFL-1.1)
-IBM Plex Mono, IBM Plex Sans (IBM) and Sora are bundled by `@firstchild/gui` and the apps' web UIs. Allowed as is.
+IBM Plex Mono, IBM Plex Sans (IBM) and Sora are bundled by the hive-gui UI kit and the apps' web UIs. Allowed as is.
 Keep `OFL.txt`/`LICENSE` of each font package in the notices; do not offer the font files as a separate product.
 
 ### 4.3 HelperBee and RustDesk (AGPL-3.0)
@@ -90,9 +90,9 @@ Keep `OFL.txt`/`LICENSE` of each font package in the notices; do not offer the f
   owns the copyright of his files and may also use them elsewhere.
 - Never copy RustDesk code into the agent or the server.
 
-### 4.4 `@firstchild/gui` (hive-gui)
+### 4.4 hive-gui (the shared UI kit)
 First-party UI kit: proprietary like the rest (`"license": "UNLICENSED"`). It is vendored as a tarball into the apps;
-the scan now treats `@firstchild/*`, `@hive/*` and `github.com/pBielli/*` as first-party.
+the scan now treats the hive-gui package scope, `@hive/*` and `github.com/pBielli/*` as first-party.
 
 ### 4.5 Rust desktop apps (hive-gui desktop/workerbee-ui, macroBee, LabelForge, CardReader, OrtoBanco, UnioneSuite)
 Of the 317 crates looked up on crates.io, 2 are first-party (`cardreader-app`, `cardreader-core`); the other 315 are permissive (MIT and/or Apache-2.0 dual licences, BSD, Zlib, Unlicense, CC0,
@@ -106,7 +106,7 @@ means OR. Ship the Tauri/WebView2 notices with the Windows installers.
 `claude-autorunner` (operator's own lane), the parked repos (`hive-brood`, `hive-comb`, `hive-macrobee`, `hive-beear`)
 and the office apps developed in their own sessions (`pbielli-cronovia`, `-labelforge`, `-ortobanco`, `-cardreader`,
 `-unionesuite`, `borgo`): same analysis applies (their findings are in the table above: fonts, caniuse-lite,
-`@firstchild/gui`, Rust crates); their LICENSE / manifest changes are left to their owner sessions.
+hive-gui, Rust crates); their LICENSE / manifest changes are left to their owner sessions.
 
 ## 5. Notices in every release
 `scripts/release/third-party-notices.sh <sbom.syft.json> <repo dir with installed deps>` writes
