@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # Bootstrap of the builderBee (server + worker) install (Ubuntu, docker compose). Holds no secrets and no install logic: it gets a
-# read-only GitHub token, downloads the deploy asset hive-builderbee-deploy-<tag>.tar.gz of the latest OFFICIAL
+# read-only GitHub token, downloads the deploy asset hive-builderbee-deploy[-<tag>].tar.gz (builderBee tag builds name it
+# without the tag) of the latest OFFICIAL
 # pBielli/hive-builderbee release (or --tag), checks it against the release SHA256SUMS and runs its deploy/install.sh.
 #   curl -fsSL https://raw.githubusercontent.com/pBielli/utils/main/install/builderbee.sh -o builderbee.sh
 #   sudo bash builderbee.sh [--config FILE] [--tag vX.Y.Z] [--token-file FILE] [installer args]
 # Token: --token-file, else GITHUB_TOKEN_HIVE_BUILDERBEE in the config, else the one kept by a previous install, else asked.
 set -euo pipefail
 umask 077
-APP=builderbee; REPO=pBielli/hive-builderbee; ASSET_RE='hive-builderbee-deploy-v?[0-9.]+\.tar\.gz'
+APP=builderbee; REPO=pBielli/hive-builderbee; ASSET_RE='hive-builderbee-deploy(-v?[0-9.]+)?\.tar\.gz'
 # ---- shared part: keep identical in every install/<app>.sh (tests/check.sh compares them)
 API="${PBL_API:-https://api.github.com}"
 say() { printf '[%s] %s\n' "$APP" "$*" >&2; }
