@@ -73,4 +73,13 @@ for pair in devhub:hive-devhub builderbee:hive-builderbee helperbee:hive-helperb
   run "$app.sh" --token-file "$T/tok"; [ $? != 0 ] && grep -q "checksum mismatch" "$T/out" && ! grep -q INSTALLER-RAN "$T/out"; ok $? "$app: tampered asset refused"
 done
 
+# builderBee tag builds publish the deploy asset without the tag in its name (static artifact list of build.json)
+rm -rf "$T/assets" "$T/b"; mkdir -p "$T/assets" "$T/b/hive-builderbee/deploy"
+printf '#!/bin/bash\necho "INSTALLER-RAN $*"\n' > "$T/b/hive-builderbee/deploy/install.sh"
+tar -C "$T/b" -czf "$T/assets/hive-builderbee-deploy.tar.gz" hive-builderbee
+(cd "$T/assets" && sha256sum ./*.tar.gz | sed 's#  \./#  #' > SHA256SUMS)
+printf '{"repo":"pBielli/hive-builderbee","release":{"tag_name":"v1.0.0","draft":false,"prerelease":false}}' > "$T/state.json"
+run builderbee.sh --token-file "$T/tok"; r=$?
+[ $r = 0 ] && grep -qE "INSTALLER-RAN --release v1.0.0 --src .*/hive-builderbee$" "$T/out"; ok $? "builderbee: deploy asset without the tag in its name"
+
 echo "bootstrap tests: $pass passed, $fail failed"; [ "$fail" = 0 ]
