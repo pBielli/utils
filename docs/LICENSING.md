@@ -103,7 +103,7 @@ The repo scan still reports them as UNKNOWN because syft does not look up crate 
 means OR. Ship the Tauri/WebView2 notices with the Windows installers.
 
 ### 4.6 Not in this pass
-`claude-autorunner` (operator's own lane), the parked repos (`hive-brood`, `hive-comb`, `hive-macrobee`, `hive-beear`)
+the operator's autorunner (own lane), the parked repos (`hive-brood`, `hive-comb`, `hive-macrobee`, `hive-beear`)
 and the office apps developed in their own sessions (`pbielli-cronovia`, `-labelforge`, `-ortobanco`, `-cardreader`,
 `-unionesuite`, `borgo`): same analysis applies (their findings are in the table above: fonts, caniuse-lite,
 hive-gui, Rust crates); their LICENSE / manifest changes are left to their owner sessions.
